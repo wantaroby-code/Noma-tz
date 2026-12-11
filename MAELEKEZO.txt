@@ -1,0 +1,29 @@
+NOMA TZ PWA — mafaili ya kuweka kwenye mzizi wa repository ya GitHub
+
+1. Upload mafaili haya manne kwenye repository ileile yenye index.html:
+   manifest.json
+   sw.js
+   icon-192.png
+   icon-512.png
+
+2. Fungua index.html kwenye GitHub > Edit (alama ya penseli).
+
+3. Ndani ya <head>, baada ya meta description au meta theme-color, ongeza:
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+4. Kabla ya </body> ya mwisho, ongeza:
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(console.error);
+  });
+}
+</script>
+
+5. Save changes / Commit changes. Subiri dakika chache kisha fungua tovuti tena kwenye Chrome.
+6. Chrome > nukta tatu > Install app. Kama bado inaonyesha shortcut tu, tutachunguza installability.
+
+USIFUTE index.html wala kubadilisha mafaili yaliyopo.
